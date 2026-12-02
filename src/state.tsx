@@ -28,6 +28,9 @@ export type PageId =
   | 'energia'
   | 'economia'
   | 'tioeddy'
+  | 'comparador'
+  | 'integracao'
+  | 'corpo'
   | 'laboratorio'
   | 'quiz'
   | 'fontes'
@@ -42,6 +45,9 @@ const PAGES: PageId[] = [
   'energia',
   'economia',
   'tioeddy',
+  'comparador',
+  'integracao',
+  'corpo',
   'laboratorio',
   'quiz',
   'fontes',

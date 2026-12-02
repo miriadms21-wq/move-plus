@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { HelpCircle } from 'lucide-react'
 import { AGE_LABEL } from '../data/activities'
-import { Modal, MoviSays, NavButtons, Notice, PageHeader } from '../components/ui'
+import { ActIcon, Modal, MoviSays, NavButtons, Notice, PageHeader } from '../components/ui'
 import { RULES, recommend } from '../lib/recommend'
 import { useApp } from '../state'
 
@@ -27,7 +27,7 @@ export default function Recommendations() {
         {recs.map((r, i) => (
           <article key={r.activity.id} className="card p-5 flex flex-col" style={{ borderTop: `10px solid ${r.activity.color}` }}>
             <div className="flex items-center justify-between">
-              <span className="text-5xl">{r.activity.emoji}</span>
+              <span className="grid size-14 place-items-center rounded-2xl" style={{ background: r.activity.color }}><ActIcon id={r.activity.id} size={30} /></span>
               <span className="rounded-full bg-amarelo border-2 border-tinta px-3 py-1 font-extrabold">#{i + 1}</span>
             </div>
             <h2 className="mt-2 text-2xl font-extrabold">{r.activity.name}</h2>

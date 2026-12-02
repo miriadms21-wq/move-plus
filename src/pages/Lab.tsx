@@ -31,7 +31,7 @@ function Select({ label, value, onChange }: { label: string; value: ActivityId; 
         className="mt-1 w-full rounded-xl border-2 border-tinta bg-white px-3 py-2 text-lg font-bold"
       >
         {ACTIVITIES.map((a) => (
-          <option key={a.id} value={a.id}>{a.emoji} {a.name}</option>
+          <option key={a.id} value={a.id}>{a.name}</option>
         ))}
       </select>
     </label>
@@ -110,7 +110,7 @@ export default function Lab() {
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {[A, B].map((a, idx) => (
             <div key={a.id + idx} className="rounded-2xl border-2 border-tinta p-4" style={{ background: `${a.color}55` }}>
-              <h3 className="text-xl font-extrabold">{a.emoji} {a.name}</h3>
+              <h3 className="text-xl font-extrabold">{a.name}</h3>
               <p className="font-semibold text-sm mt-1"><b>Benefícios:</b> {a.benefits.join(', ')}</p>
               <p className="font-semibold text-sm mt-1"><b>Músculos:</b> {a.muscles.join(', ')}</p>
               <p className="font-semibold text-sm mt-1"><b>Acessibilidade:</b> {a.accessibility}</p>

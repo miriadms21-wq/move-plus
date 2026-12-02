@@ -1,4 +1,4 @@
-import { BookOpen, Calculator as CalcIcon, FlaskConical, Library, PiggyBank, Presentation as PresIcon, Salad, Sparkles, Store, Trophy, UserRound } from 'lucide-react'
+import { BookOpen, Calculator as CalcIcon, FlaskConical, Library, PiggyBank, Presentation as PresIcon, Salad, Scale, Sparkles, Store, Trophy, UserRound, Waypoints, Zap } from 'lucide-react'
 import { AppProvider, useApp, type PageId } from './state'
 import Home from './pages/Home'
 import Profile from './pages/Profile'
@@ -8,6 +8,9 @@ import Recommendations from './pages/Recommendations'
 import Energy from './pages/Energy'
 import TioEddy from './pages/TioEddy'
 import Savings from './pages/Savings'
+import Comparador from './pages/Comparador'
+import Integracao from './pages/Integracao'
+import Corpo from './pages/Corpo'
 import Lab from './pages/Lab'
 import Quiz from './pages/Quiz'
 import Sources from './pages/Sources'
@@ -33,6 +36,7 @@ const GROUPS: NavGroup[] = [
     label: 'Alimentação',
     color: 'var(--color-lilas)',
     items: [
+      { id: 'comparador', label: 'Comparador de calorias', icon: <Scale size={18} /> },
       { id: 'economia', label: 'Economia: quanto custa esse hábito?', icon: <PiggyBank size={18} /> },
       { id: 'tioeddy', label: 'Tio Eddy', icon: <Store size={18} /> },
       { id: 'energia', label: 'Energia e alimentação', icon: <Salad size={18} /> },
@@ -42,7 +46,11 @@ const GROUPS: NavGroup[] = [
     id: 'integracao',
     label: 'Integração',
     color: 'var(--color-amarelo)',
-    items: [{ id: 'laboratorio', label: 'Laboratório de comparações', icon: <FlaskConical size={18} /> }],
+    items: [
+      { id: 'integracao', label: 'Movimento e alimentação', icon: <Waypoints size={18} /> },
+      { id: 'corpo', label: 'Como o corpo utiliza energia?', icon: <Zap size={18} /> },
+      { id: 'laboratorio', label: 'Laboratório de comparações', icon: <FlaskConical size={18} /> },
+    ],
   },
   {
     id: 'sobre',
@@ -65,6 +73,9 @@ const PAGES: Record<PageId, () => React.ReactElement> = {
   energia: Energy,
   economia: Savings,
   tioeddy: TioEddy,
+  comparador: Comparador,
+  integracao: Integracao,
+  corpo: Corpo,
   laboratorio: Lab,
   quiz: Quiz,
   fontes: Sources,

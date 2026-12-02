@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AGE_LABEL, ACTIVITIES, INTENSITIES, INTENSITY_LABEL, type Activity, type AgeGroup } from '../data/activities'
-import { Modal, MoviSays, NavButtons, PageHeader } from '../components/ui'
+import { ActIcon, Modal, MoviSays, NavButtons, PageHeader, activityPhoto } from '../components/ui'
 import { useApp } from '../state'
 
 function Section({ title, items }: { title: string; items: string[] }) {
@@ -79,14 +79,18 @@ export default function Library() {
           <button
             key={a.id}
             onClick={() => openSheet(a)}
-            className="card text-left p-5 transition-transform hover:-translate-y-1 hover:rotate-[-0.5deg] focus-visible:-translate-y-1"
-            style={{ borderTop: `10px solid ${a.color}` }}
+            className="card overflow-hidden text-left transition-transform hover:-translate-y-1 focus-visible:-translate-y-1"
             aria-label={`Abrir ficha de ${a.name}`}
           >
-            <span className="grid place-items-center size-16 rounded-2xl border-2 border-tinta text-4xl" style={{ background: a.color }}>
-              {a.emoji}
-            </span>
-            <h2 className="mt-3 text-2xl font-extrabold">{a.name}</h2>
+            <div className="relative">
+              <img src={activityPhoto(a.id)} alt="" loading="lazy" className="h-40 w-full object-cover" />
+              <span className="absolute bottom-2 left-3 grid size-10 place-items-center rounded-full bg-white/95 shadow" style={{ color: 'var(--color-tinta)' }}>
+                <ActIcon id={a.id} size={20} />
+              </span>
+              <span className="absolute inset-x-0 bottom-0 h-1.5" style={{ background: a.color }} />
+            </div>
+            <div className="p-5">
+            <h2 className="text-2xl font-semibold">{a.name}</h2>
             <p className="font-semibold text-tinta-suave">{a.tagline}</p>
             <div className="mt-2 flex flex-wrap gap-1">
               {a.benefits.slice(0, 2).map((b) => (
@@ -94,6 +98,7 @@ export default function Library() {
                   {b}
                 </span>
               ))}
+            </div>
             </div>
           </button>
         ))}
@@ -103,7 +108,7 @@ export default function Library() {
       </div>
       <NavButtons back="home" next="calculadora" nextLabel="Ir para a calculadora" />
       {open && (
-        <Modal title={`${open.emoji} ${open.name}`} onClose={() => setOpen(null)}>
+        <Modal title={open.name} onClose={() => setOpen(null)}>
           <Sheet a={open} />
         </Modal>
       )}

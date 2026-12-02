@@ -73,8 +73,20 @@ export default function Sources() {
       </section>
 
       <section className="card p-5 mt-5">
+        <h2 className="text-xl font-extrabold">Comparador de calorias</h2>
+        <ul className="mt-1 list-disc pl-5 font-semibold space-y-1">
+          <li>Os cinco alimentos iniciais (chocolate 25 g: 135 kcal; refrigerante de cola 350 ml: 149 kcal; biscoito recheado 30 g: 145 kcal; macarrão instantâneo 50 g: 135 kcal; salgadinho tipo chips 45 g: 230 kcal) são <b>referências educativas aproximadas fornecidas para o projeto</b>. Não valem para todas as marcas.</li>
+          <li>Para um produto específico, edite o valor com a informação do rótulo e registre a fonte. Os alimentos cadastrados ficam só neste aparelho.</li>
+          <li>Os totais usam regra de três a partir da porção de referência. As projeções por semana, mês (30 dias) e ano (365 dias) são cálculos matemáticos, não previsões.</li>
+          <li>A comparação com atividades (Energia em perspectiva) usa a mesma fórmula de MET para adultos e é só ordem de grandeza. Não aparece para menores de 18 anos.</li>
+        </ul>
+        <h2 className="text-xl font-extrabold mt-4">Imagens</h2>
+        <p className="font-semibold">Fotografias de atividades, alimentos e abertura: <a className="underline font-extrabold" href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a>, sob a licença de uso livre da plataforma. O mascote coelhinho é o personagem oficial do Move+.</p>
+      </section>
+
+      <section className="card p-5 mt-5">
         <h2 className="text-xl font-extrabold">Privacidade</h2>
-        <p className="font-semibold">O Move+ não pede nome, e-mail ou telefone. As respostas ficam só na tela do seu aparelho e somem quando você reinicia ou fecha a página.</p>
+        <p className="font-semibold">O Move+ não pede nome, e-mail ou telefone. As respostas do perfil ficam só na tela do seu aparelho e somem quando você reinicia ou fecha a página. Os alimentos que você cadastrar no Comparador de calorias ficam guardados apenas neste aparelho (armazenamento local do navegador), sem envio para nenhum servidor.</p>
       </section>
       <div className="mt-5"><Notice>O Move+ é um projeto educativo e não substitui avaliação ou orientação de profissionais de saúde e de Educação Física.</Notice></div>
       <NavButtons back="quiz" next="apresentacao" nextLabel="Modo apresentação" />

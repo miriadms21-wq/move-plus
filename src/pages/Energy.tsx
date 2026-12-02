@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Apple, Bed, Dumbbell, Zap } from 'lucide-react'
 import { EXPLAINERS } from '../data/content'
 import { MoviSays, NavButtons, Notice, PageHeader } from '../components/ui'
+import { EnergyFlow } from '../components/EnergyFlow'
 import { useApp } from '../state'
 
 export default function Energy() {
@@ -22,6 +23,12 @@ export default function Energy() {
   return (
     <div className="page-in">
       <PageHeader title="Energia e alimentação" subtitle="Entender a energia do corpo, sem contar calorias nem fazer contas de 'compensação'." />
+
+      <section className="card mb-6 p-5">
+        <h2 className="text-xl font-semibold">De onde vem e para onde vai a energia</h2>
+        <p className="mb-3 font-medium text-tinta-suave">Desenho conceitual, sem valores: as proporções variam de pessoa para pessoa.</p>
+        <EnergyFlow className="mx-auto w-full max-w-3xl" />
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-2">
         {cards.map((c) => (
@@ -89,7 +96,7 @@ export default function Energy() {
         </section>
       </div>
 
-      <div className="mt-6"><Notice>O Move+ não transforma alimentos em minutos de exercício, não cria metas para "eliminar" calorias e não sugere restrições alimentares. Dúvidas sobre alimentação? Converse com um nutricionista.</Notice></div>
+      <div className="mt-6"><Notice>O Move+ não cria metas para "eliminar" calorias, não manda "compensar" o que foi comido e não sugere restrições alimentares. Em "Energia em perspectiva" (no Comparador de calorias), adultos veem apenas a ordem de grandeza da energia, de forma educativa. Dúvidas sobre alimentação? Converse com um nutricionista.</Notice></div>
       <div className="mt-6 max-w-xl"><MoviSays>Comer e se movimentar são formas de cuidar do corpo, não de fazer contas de compensação!</MoviSays></div>
       <NavButtons back="recomendacoes" next="laboratorio" nextLabel="Laboratório do movimento" />
     </div>

@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
-import { INTENSITIES, INTENSITY_LABEL, type Intensity } from '../data/activities'
+import { ArrowLeft, ArrowRight, Bike, Footprints, Goal, Music, PersonStanding, Swords, Waves, X, type LucideIcon } from 'lucide-react'
+import { INTENSITIES, INTENSITY_LABEL, type ActivityId, type Intensity } from '../data/activities'
 import { useApp, type PageId } from '../state'
 
 export function Movi({ size = 96, mood = 'happy' }: { size?: number; mood?: 'happy' | 'wow' | 'cheer' }) {
@@ -186,3 +186,22 @@ export function CoelhoSays({ children }: { children: ReactNode }) {
     </div>
   )
 }
+
+const ACT_ICONS: Record<ActivityId, LucideIcon> = {
+  jiujitsu: Swords,
+  futebol: Goal,
+  pilates: PersonStanding,
+  hidroginastica: Waves,
+  corrida: Footprints,
+  danca: Music,
+  ciclismo: Bike,
+}
+
+/** Ícone minimalista da atividade (substitui os emojis). */
+export function ActIcon({ id, size = 20 }: { id: ActivityId; size?: number }) {
+  const I = ACT_ICONS[id]
+  return <I size={size} strokeWidth={1.8} aria-hidden="true" />
+}
+
+/** Fotografia da atividade (Unsplash, licença de uso livre). */
+export const activityPhoto = (id: ActivityId) => `${import.meta.env.BASE_URL}fotos/atividades/${id}.jpg`

@@ -1,4 +1,4 @@
-import { NavButtons, PageHeader } from '../components/ui'
+import { CoelhoSays, NavButtons, PageHeader } from '../components/ui'
 import { useApp, type PageId } from '../state'
 
 const STEPS: { n: number; title: string; say: string; page: PageId; btn: string }[] = [
@@ -39,6 +39,20 @@ const STEPS: { n: number; title: string; say: string; page: PageId; btn: string 
   },
   {
     n: 6,
+    title: 'Comparador de calorias',
+    say: 'Consulte um alimento, mude a quantidade (o total muda na hora), compare dois ou mais e veja a frequência ao longo do tempo. Cadastre um alimento novo.',
+    page: 'comparador',
+    btn: 'Abrir o Comparador',
+  },
+  {
+    n: 7,
+    title: 'O corpo em equilíbrio',
+    say: 'Mostre como alimentação e movimento se relacionam: o diagrama da energia, o experimento do MET e a conversão kcal e kJ.',
+    page: 'integracao',
+    btn: 'Abrir a Integração',
+  },
+  {
+    n: 8,
     title: 'Metodologia e fontes',
     say: 'Mostre a tabela com o código do Compêndio de cada MET e as limitações. Explique por que não calculamos calorias para crianças e adolescentes.',
     page: 'fontes',
@@ -56,7 +70,11 @@ export default function Presentation() {
   const { go, restart } = useApp()
   return (
     <div className="page-in">
-      <PageHeader title="Modo apresentação" subtitle="Roteiro de 6 passos para demonstrar o Move+ ao vivo." />
+      <PageHeader title="Modo apresentação" subtitle="Roteiro de 8 passos para demonstrar o Move+ ao vivo." />
+
+      <div className="mb-6 max-w-2xl">
+        <CoelhoSays>Eu acompanho você nesta apresentação. Vamos mostrar movimento, alimentação e como tudo se conecta!</CoelhoSays>
+      </div>
 
       <ol className="space-y-3">
         {STEPS.map((s) => (

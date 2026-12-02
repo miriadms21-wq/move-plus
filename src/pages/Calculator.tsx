@@ -10,7 +10,7 @@ import {
   type ActivityId,
   type Intensity,
 } from '../data/activities'
-import { AgeWeight, Modal, MoviSays, NavButtons, Notice, PageHeader, Thermometer } from '../components/ui'
+import { ActIcon, AgeWeight, Modal, MoviSays, NavButtons, Notice, PageHeader, Thermometer } from '../components/ui'
 import { estimate, kcalAdult } from '../lib/calc'
 import { useApp } from '../state'
 
@@ -21,6 +21,8 @@ export default function Calculator() {
   const [id, setId] = useState<ActivityId>('corrida')
   const [inten, setInten] = useState<Intensity>('moderada')
   const [minutes, setMinutes] = useState(30)
+  // Texto digitado no campo de minutos (permite apagar e digitar sem o valor "pular" para 1).
+  const [minRaw, setMinRaw] = useState('30')
   const [explain, setExplain] = useState(false)
 
   const act = getActivity(id)
@@ -66,7 +68,7 @@ export default function Calculator() {
                   className={`rounded-full border-2 border-tinta px-3 py-1.5 font-bold transition-all ${id === a.id ? 'shadow-[0_3px_0_#2b2d42] -translate-y-0.5 pop' : 'bg-white'}`}
                   style={id === a.id ? { background: a.color } : undefined}
                 >
-                  {a.emoji} {a.name}
+                  <span className="inline-flex items-center gap-1.5"><ActIcon id={a.id} size={16} /> {a.name}</span>
                 </button>
               ))}
             </div>
@@ -103,7 +105,10 @@ export default function Calculator() {
                 max={180}
                 step={5}
                 value={minutes}
-                onChange={(e) => setMinutes(Number(e.target.value))}
+                onChange={(e) => {
+                  setMinutes(Number(e.target.value))
+                  setMinRaw(e.target.value)
+                }}
                 className="flex-1 accent-tinta h-3"
                 aria-label="Tempo em minutos (controle deslizante)"
               />
@@ -111,8 +116,13 @@ export default function Calculator() {
                 type="number"
                 min={1}
                 max={300}
-                value={minutes}
-                onChange={(e) => setMinutes(Math.max(1, Math.min(300, Number(e.target.value) || 1)))}
+                value={minRaw}
+                onChange={(e) => {
+                  setMinRaw(e.target.value)
+                  const n = Number(e.target.value)
+                  if (e.target.value !== '' && Number.isFinite(n) && n >= 1) setMinutes(Math.min(300, n))
+                }}
+                onBlur={() => setMinRaw(String(minutes))}
                 className="w-24 rounded-xl border-2 border-tinta/30 bg-white px-3 py-2 text-lg font-semibold"
                 aria-label="Tempo em minutos (campo numérico)"
               />
@@ -129,7 +139,7 @@ export default function Calculator() {
           <h2 className="font-extrabold text-lg mb-3">Resultado</h2>
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="rounded-2xl p-3 border-2 border-tinta" style={{ background: act.color }}>
-              <div className="text-3xl">{act.emoji}</div>
+              <div className="grid place-items-center"><ActIcon id={act.id} size={32} /></div>
               <div className="font-extrabold text-sm">{act.name}</div>
             </div>
             <div className="rounded-2xl p-3 border-2 border-tinta bg-creme">
