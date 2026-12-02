@@ -55,14 +55,8 @@ function pageFromHash(): PageId {
 
 export type Mode = 'classic' | 'teen' | 'premium'
 
-function modeFromUrl(): Mode {
-  try {
-    const m = new URLSearchParams(window.location.search).get('modo')
-    return m === 'teen' || m === 'premium' ? m : 'classic'
-  } catch {
-    return 'classic'
-  }
-}
+// Identidade visual única: as versões Clássica/Teen/Premium foram retiradas.
+// Os campos teen/mode continuam no contexto (sempre "desligados") para não quebrar a gamificação existente.
 
 interface Ctx {
   page: PageId
@@ -98,9 +92,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [profile, setProfileState] = useState<Profile | null>(null)
   const [age, setAge] = useState<number | null>(null)
   const [weight, setWeight] = useState<number | null>(null)
-  const [mode, setMode] = useState<Mode>(modeFromUrl)
-  const teen = mode === 'teen'
-  const setTeen = (v: boolean) => setMode(v ? 'teen' : 'classic')
+  const mode: Mode = 'classic'
+  const setMode = () => {}
+  const teen = false
+  const setTeen = () => {}
   const [xp, setXp] = useState(0)
   const [keys, setKeys] = useState<string[]>([])
   const [toast, setToast] = useState<string | null>(null)
@@ -113,9 +108,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    document.documentElement.dataset.teen = teen ? 'true' : 'false'
-    document.documentElement.dataset.mode = mode
-  }, [teen, mode])
+    document.documentElement.dataset.teen = 'false'
+    document.documentElement.dataset.mode = 'classic'
+  }, [])
 
   useEffect(() => {
     if (!toast) return

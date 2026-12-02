@@ -160,3 +160,29 @@ export function AgeWeight() {
     </div>
   )
 }
+
+/** Mascote oficial do Move+: o coelhinho esportivo. Uso pontual (início, mensagens e apresentação). */
+export function Coelho({ size = 120, className = '' }: { size?: number; className?: string }) {
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}mascote/coelho.png`}
+      alt="Coelhinho esportivo, mascote do Move+"
+      width={size}
+      height={Math.round(size * 1.37)}
+      className={`select-none ${className}`}
+      draggable={false}
+    />
+  )
+}
+
+export function CoelhoSays({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex items-end gap-3">
+      <Coelho size={64} className="shrink-0" />
+      <div className="card px-4 py-3 text-sm font-semibold sm:text-base" role="note">
+        <span className="sr-only">O coelhinho do Move+ diz: </span>
+        {children}
+      </div>
+    </div>
+  )
+}
