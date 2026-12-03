@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { HelpCircle } from 'lucide-react'
 import { AGE_LABEL } from '../data/activities'
-import { ActIcon, Modal, MoviSays, NavButtons, Notice, PageHeader } from '../components/ui'
+import { ActIcon, Modal, CoelhoSays, NavButtons, Notice, PageHeader } from '../components/ui'
 import { RULES, recommend } from '../lib/recommend'
 import { useApp } from '../state'
 
@@ -14,7 +14,7 @@ export default function Recommendations() {
     return (
       <div className="page-in max-w-xl mx-auto text-center">
         <PageHeader title="Recomendações" />
-        <MoviSays mood="wow">Para recomendar atividades, preciso conhecer um pouquinho de você.</MoviSays>
+        <CoelhoSays>Para recomendar atividades, preciso conhecer um pouquinho de você.</CoelhoSays>
         <button className="btn mt-6" onClick={() => go('perfil')}>Montar meu perfil</button>
       </div>
     )

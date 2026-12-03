@@ -9,7 +9,7 @@ import {
   type Intensity,
 } from '../data/activities'
 import { CURIOSITIES } from '../data/content'
-import { AgeWeight, MoviSays, NavButtons, Notice, PageHeader } from '../components/ui'
+import { AgeWeight, CoelhoSays, NavButtons, Notice, PageHeader } from '../components/ui'
 import { kcalAdult } from '../lib/calc'
 import { useApp } from '../state'
 
@@ -219,7 +219,7 @@ export default function Lab() {
         </div>
       </section>
 
-      <div className="mt-6 max-w-xl"><MoviSays mood="wow">Você sabia? {CURIOSITIES[tip].text}</MoviSays></div>
+      <div className="mt-6 max-w-xl"><CoelhoSays>Você sabia? {CURIOSITIES[tip].text}</CoelhoSays></div>
       <NavButtons back="energia" next="quiz" nextLabel="Ir para o quiz" />
     </div>
   )

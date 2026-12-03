@@ -10,7 +10,7 @@ import {
   type ActivityId,
   type Intensity,
 } from '../data/activities'
-import { ActIcon, AgeWeight, Modal, MoviSays, NavButtons, Notice, PageHeader, Thermometer } from '../components/ui'
+import { ActIcon, AgeWeight, Modal, CoelhoSays, NavButtons, Notice, PageHeader, Thermometer } from '../components/ui'
 import { estimate, kcalAdult } from '../lib/calc'
 import { useApp } from '../state'
 
@@ -222,7 +222,7 @@ export default function Calculator() {
       </div>
 
       <div className="mt-8 max-w-xl">
-        <MoviSays mood="wow">Dica: troque a intensidade e veja a barra mudar. Quanto mais intensa, maior tende a ser a energia gasta no mesmo tempo!</MoviSays>
+        <CoelhoSays>Dica: troque a intensidade e veja a barra mudar. Quanto mais intensa, maior tende a ser a energia gasta no mesmo tempo!</CoelhoSays>
       </div>
       <NavButtons back="biblioteca" next="recomendacoes" nextLabel="Ver recomendações" />
 

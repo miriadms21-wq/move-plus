@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
 import { QUIZ } from '../data/content'
-import { MoviSays, NavButtons, PageHeader } from '../components/ui'
+import { CoelhoSays, NavButtons, PageHeader } from '../components/ui'
 import { useApp } from '../state'
 
 function shuffle<T>(arr: T[]): T[] {
@@ -79,7 +79,7 @@ export default function Quiz() {
           <p className="text-lg font-bold">Sua pontuação de conhecimento</p>
           <p className="text-7xl font-extrabold font-display">{score}<span className="text-3xl">/{quiz.length}</span></p>
         </div>
-        <div className="mt-6 flex justify-center"><MoviSays mood="cheer">{msg}</MoviSays></div>
+        <div className="mt-6 flex justify-center"><CoelhoSays>{msg}</CoelhoSays></div>
         <div className="mt-6 flex justify-center gap-3 flex-wrap">
           <button className="btn" onClick={restart}><RotateCcw size={18} /> Jogar de novo</button>
         </div>

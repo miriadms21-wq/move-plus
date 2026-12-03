@@ -3,53 +3,6 @@ import { ArrowLeft, ArrowRight, Bike, Footprints, Goal, Music, PersonStanding, S
 import { INTENSITIES, INTENSITY_LABEL, type ActivityId, type Intensity } from '../data/activities'
 import { useApp, type PageId } from '../state'
 
-export function Movi({ size = 96, mood = 'happy' }: { size?: number; mood?: 'happy' | 'wow' | 'cheer' }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="Movi, a mascote do Move+" className="floaty shrink-0">
-      <ellipse cx="60" cy="112" rx="28" ry="5" fill="#2b2d42" opacity="0.12" />
-      <path
-        d="M60 8c28 0 48 20 48 48 0 28-18 52-48 52S12 84 12 56C12 28 32 8 60 8z"
-        fill="#A9E8D4"
-        stroke="#2b2d42"
-        strokeWidth="4"
-      />
-      <path d="M16 40c10-14 28-20 44-20s34 6 44 20" fill="none" stroke="#2b2d42" strokeWidth="4" />
-      <path d="M17 38c10-12 27-18 43-18s33 6 43 18l-3 12c-10-8-24-12-40-12S30 42 20 50z" fill="#FFD87E" stroke="#2b2d42" strokeWidth="4" />
-      <path d="M60 24v14M53 31h14" stroke="#2b2d42" strokeWidth="5" strokeLinecap="round" />
-      <circle cx="42" cy="66" r="7" fill="#fff" stroke="#2b2d42" strokeWidth="3" />
-      <circle cx="78" cy="66" r="7" fill="#fff" stroke="#2b2d42" strokeWidth="3" />
-      <circle cx="43" cy="67" r="3.5" fill="#2b2d42" />
-      <circle cx="79" cy="67" r="3.5" fill="#2b2d42" />
-      <circle cx="32" cy="80" r="6" fill="#FFB5C8" opacity="0.8" />
-      <circle cx="88" cy="80" r="6" fill="#FFB5C8" opacity="0.8" />
-      {mood === 'wow' ? (
-        <ellipse cx="60" cy="86" rx="7" ry="8" fill="#2b2d42" />
-      ) : (
-        <path
-          d={mood === 'cheer' ? 'M44 80c4 16 28 16 32 0z' : 'M46 82c6 8 22 8 28 0'}
-          fill={mood === 'cheer' ? '#fff' : 'none'}
-          stroke="#2b2d42"
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      )}
-    </svg>
-  )
-}
-
-export function MoviSays({ children, mood }: { children: ReactNode; mood?: 'happy' | 'wow' | 'cheer' }) {
-  return (
-    <div className="flex items-center gap-3">
-      <Movi size={72} mood={mood} />
-      <div className="relative card px-4 py-3 text-sm sm:text-base font-semibold" role="note">
-        <span className="sr-only">Movi diz: </span>
-        {children}
-      </div>
-    </div>
-  )
-}
-
 export function PageHeader({ title, subtitle, icon }: { title: string; subtitle?: string; icon?: ReactNode }) {
   return (
     <header className="mb-6">

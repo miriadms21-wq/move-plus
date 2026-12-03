@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AGE_LABEL, ACTIVITIES, INTENSITIES, INTENSITY_LABEL, type Activity, type AgeGroup } from '../data/activities'
-import { ActIcon, Modal, MoviSays, NavButtons, PageHeader, activityPhoto } from '../components/ui'
+import { ActIcon, Modal, CoelhoSays, NavButtons, PageHeader, activityPhoto } from '../components/ui'
 import { useApp } from '../state'
 
 function Section({ title, items }: { title: string; items: string[] }) {
@@ -104,7 +104,7 @@ export default function Library() {
         ))}
       </div>
       <div className="mt-8 max-w-xl">
-        <MoviSays>Não existe "a melhor" atividade para todo mundo. O melhor movimento é aquele que combina com você!</MoviSays>
+        <CoelhoSays>Não existe "a melhor" atividade para todo mundo. O melhor movimento é aquele que combina com você!</CoelhoSays>
       </div>
       <NavButtons back="home" next="calculadora" nextLabel="Ir para a calculadora" />
       {open && (

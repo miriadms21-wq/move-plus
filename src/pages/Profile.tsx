@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { AGE_LABEL, ageGroupOf } from '../data/activities'
-import { MoviSays, PageHeader } from '../components/ui'
+import { CoelhoSays, PageHeader } from '../components/ui'
 import { ARCHETYPE } from '../lib/game'
 import { recommend } from '../lib/recommend'
 import { useApp, type Profile as Profile_, type AdaptNeed, type Experience, type Goal, type IntensityPref, type SocialPref } from '../state'
@@ -125,7 +125,7 @@ export default function Profile() {
     return (
       <div className="page-in text-center max-w-xl mx-auto">
         <div className="flex justify-center">
-          <MoviSays mood="cheer">Seu perfil ficou ótimo! Agora vou escolher atividades que combinam com você.</MoviSays>
+          <CoelhoSays>Seu perfil ficou ótimo! Agora vou escolher atividades que combinam com você.</CoelhoSays>
         </div>
         <h1 className="mt-8 text-4xl font-extrabold">Seu perfil Move+ está pronto!</h1>
         <p className="mt-2 text-tinta-suave text-lg font-semibold">

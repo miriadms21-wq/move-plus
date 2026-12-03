@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Apple, Bed, Dumbbell, Zap } from 'lucide-react'
 import { EXPLAINERS } from '../data/content'
-import { MoviSays, NavButtons, Notice, PageHeader } from '../components/ui'
+import { CoelhoSays, NavButtons, Notice, PageHeader } from '../components/ui'
 import { EnergyFlow } from '../components/EnergyFlow'
 import { useApp } from '../state'
 
@@ -97,7 +97,7 @@ export default function Energy() {
       </div>
 
       <div className="mt-6"><Notice>O Move+ não cria metas para "eliminar" calorias, não manda "compensar" o que foi comido e não sugere restrições alimentares. Em "Energia em perspectiva" (no Comparador de calorias), adultos veem apenas a ordem de grandeza da energia, de forma educativa. Dúvidas sobre alimentação? Converse com um nutricionista.</Notice></div>
-      <div className="mt-6 max-w-xl"><MoviSays>Comer e se movimentar são formas de cuidar do corpo, não de fazer contas de compensação!</MoviSays></div>
+      <div className="mt-6 max-w-xl"><CoelhoSays>Comer e se movimentar são formas de cuidar do corpo, não de fazer contas de compensação!</CoelhoSays></div>
       <NavButtons back="recomendacoes" next="laboratorio" nextLabel="Laboratório do movimento" />
     </div>
   )
